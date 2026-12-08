@@ -1,0 +1,19 @@
+name: ppt-narration-video
+version: 1.0.0
+title: 课件配音视频 · PPT 转讲解视频
+description: >-
+  把一套 PPT（+ 可选发言稿）做成「每页配真人语音讲解、带烧录字幕、纯人声无 BGM」的
+  1920×1080 MP4。中英双语自适应，支持发言稿自动按页切分，含逐页渲染、词级字幕对齐、
+  concat filter 合成、切镜验证与成品验收。内置字幕带三版演进、英文单词粘连、原稿超出页边
+  等全部实战踩坑经验。
+author: 波波先生
+category: content-creation
+tags:
+  - PPT转视频
+  - 配音视频
+  - 课件
+  - 字幕
+  - 中英双语
+license: MIT
+homepage: "https://github.com/bertXie/ppt2video-narrated"
+repository: "https://github.com/bertXie/ppt2video-narrated"

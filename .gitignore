@@ -1,0 +1,32 @@
+# 运行时环境（体积大，由 setup_env.py 重建）
+_venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 项目产物（每个项目目录自动生成）
+slides/
+build/
+audio/
+subtitles/
+*.mp3
+*.wav
+*.mp4
+*.pdf
+*.ass
+durations.json
+pptx_text.txt
+narration.txt
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
