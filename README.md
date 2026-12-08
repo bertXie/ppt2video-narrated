@@ -45,12 +45,15 @@ Python 包（edge-tts / python-pptx / python-docx / PyMuPDF / numpy / Pillow / p
 ## 安装
 
 ```bash
-git clone https://github.com/<your-name>/ppt-narration-video.git \
+git clone https://github.com/bertXie/ppt2video-narrated.git \
   ~/.workbuddy/skills/ppt-narration-video
 
 cd ~/.workbuddy/skills/ppt-narration-video
 python setup_env.py
 ```
+
+> 克隆目录名必须是 `ppt-narration-video`（与 `SKILL.md` 里的 `name` 一致），否则技能管理器识别不到。
+> 仓库叫 `ppt2video-narrated` 只是发布名，两者不冲突。
 
 `setup_env.py` 会建 `_venv`、装依赖、探测 ffmpeg / LibreOffice，最后打印自检结果。
 依赖默认走清华镜像，不通会自动回退官方源。
