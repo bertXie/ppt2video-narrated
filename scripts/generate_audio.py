@@ -185,16 +185,23 @@ def build_ass(orig_txt, boundaries, ass_path):
         if cur.strip():
             subs.append((start, bt[-1][1], cur.strip()))
 
-        # 英文回填标点：拿归一化串在原文里定位，取回带逗号句号的原样文本
+        # 非中文回填标点：拿归一化串在原文里定位，取回带逗号句号的原样文本
         if not cjk and orig_txt.strip():
             norm_orig, idx_map = _norm_with_index(orig_txt)
+            # 归一化必须与 _norm_with_index 完全一致（isalnum 保留重音字符）。
+            # 曾用 re.sub(r'[^0-9a-z]','',...) 清洗，会把 é/è/à 直接删掉，
+            # 于是法语每条带重音的字幕都定位失败、退回无标点的裸词边界。
             fixed, cursor = [], 0
             for a, b, t in subs:
-                norm_seg = re.sub(r'[^0-9a-z]', '', t.lower())
+                norm_seg = ''.join(ch.lower() for ch in t if ch.isalnum())
                 pos = norm_orig.find(norm_seg, cursor) if norm_seg else -1
                 if pos >= 0 and norm_seg:
                     st = idx_map[pos]
                     en = idx_map[pos + len(norm_seg) - 1] + 1
+                    # 吞掉紧跟在末字之后的标点，包括法语这种隔空格的 " %" " ;"
+                    m = re.match(r'(?:\s*[,.;:!?%…»"\'\)\]–—])+', orig_txt[en:])
+                    if m:
+                        en += m.end()
                     disp = re.sub(r'\s+', ' ', orig_txt[st:en]).strip()
                     cursor = pos + len(norm_seg)
                 else:

@@ -137,6 +137,24 @@ export PV_FONT=Arial
 
 英文这三条是血泪换来的，详见 `references/PITFALLS.md`。第一版做出来是 `multi-return-periodextremeenvironmental` 这种一坨。
 
+### 其他拉丁语系（法 / 德 / 西 / 葡 / 意）
+
+`_is_cjk()` 返回 False，自动走英文那套参数，**不用改代码**。但要额外注意两点：
+
+```bash
+# 法语
+export PV_VOICE=fr-FR-YvesNeural     # 法国男声；女声 fr-FR-YvetteNeural
+export PV_FONT=Arial                  # Arial 覆盖 é è à ç œ 全字符
+```
+
+1. **标点回填对重音字符敏感**。归一化两侧规则必须一致，否则 `représentent` 匹配不上原文，
+   整条字幕退回无标点的裸词边界。这个问题在英文上永远不显形，详见 PITFALLS 2.2b。
+2. **数字不必迁就 TTS**。实测 `2 100` 与 `2100`、`35 %` 与 `35 pour cent` 合成音频时长完全相同，
+   edge-tts 会自行归一化。所以放心用规范排版（千分位空格、百分号前空格），字幕更好读。
+
+法语稿天然比英文长 20~25%：同一份 22 页汇报，英文 12 分 16 秒，法文 13 分 11 秒（语速 +0%）。
+排期时按词数 × 1.25 估时长更准。
+
 ---
 
 ## 五、验收（第 8 步必须跑）
